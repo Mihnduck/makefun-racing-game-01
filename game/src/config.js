@@ -10,26 +10,26 @@ export const RACE = {
   // World units are pixels on the 1280x800 track map.
   trackHalfWidth: 46,
   // How far off the asphalt a car may stray before the grass drags it.
-  grassSlowdown: 0.55,
+  grassSlowdown: 1.6,
 };
 
 export const CAR = {
   length: 34,
   width: 18,
   // px/s^2 along the heading.
-  accel: 340,
+  accel: 300,
   brake: 520,
   reverseAccel: 180,
-  maxSpeed: 430,
+  maxSpeed: 260,
   maxReverse: 140,
   // Steering: radians per second at full lock, scaled down as speed rises.
   steerRate: 3.4,
-  steerAtSpeed: 0.45,
+  steerAtSpeed: 0.3,
   // Lateral grip: 1 = glued to the heading, 0 = ice. Drifting lowers it.
   grip: 7.5,
   driftGrip: 2.6,
   // Speed above which hard steering starts a drift (with skid marks).
-  driftSpeed: 250,
+  driftSpeed: 160,
 };
 
 // The four cars on the grid. The player is Ember (orange); the three rivals

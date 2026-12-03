@@ -8,9 +8,8 @@
 // sets window.__shotReady for a screenshot.
 
 import { BEST_KEY, STEP } from './config.js';
-import { createRandom } from './random.js';
 import { createTrack } from './track.js';
-import { createRace, PHASE_COUNTDOWN, PHASE_FINISHED, PHASE_RACING } from './race.js';
+import { createRace, PHASE_FINISHED, PHASE_RACING } from './race.js';
 import { DRIVERS } from './config.js';
 import { createInput } from './input.js';
 import { createRenderer, SCREEN_COUNTDOWN, SCREEN_FINISHED, SCREEN_PAUSED, SCREEN_RACING, SCREEN_TITLE } from './render.js';
@@ -29,6 +28,8 @@ const status = document.getElementById('status');
 const track = createTrack();
 const race = createRace(track, DRIVERS);
 const renderer = createRenderer(canvas, track);
+// Debug hook for play-testing (read-only): window.__emberRace.state / .cars.
+window.__emberRace = race;
 
 function readBest() {
   try {

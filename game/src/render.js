@@ -302,7 +302,7 @@ export function createRenderer(canvas, track) {
     const best = player.bestLapMs > 0 ? race.formatTime(player.bestLapMs) : '--:--.-';
     ctx.fillText(`BEST LAP  ${best}`, VIEW.width - 30, 76);
     // Bottom-centre: speed.
-    const kmh = Math.round(player.speed * 0.42);
+    const kmh = Math.round(player.speed * 0.65);
     panel(VIEW.width / 2 - 110, VIEW.height - 84, 220, 68);
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffffff';
@@ -320,11 +320,11 @@ export function createRenderer(canvas, track) {
     ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(255,255,255,0.75)';
     ctx.font = `13px ${FONT}`;
-    ctx.fillText('↑ / W accelerate    ↓ / S brake    ← → / A D steer', 16, VIEW.height - 52);
+    ctx.fillText('UP / W accelerate    DOWN / S brake    LEFT / RIGHT steer', 16, VIEW.height - 52);
     ctx.fillText('P pause    R restart    Enter start', 16, VIEW.height - 32);
     drawMinimap(race);
     // Speed streaks at the screen edges when flat out.
-    if (player.speed > 330 && screen === SCREEN_RACING) {
+    if (player.speed > 250 && screen === SCREEN_RACING) {
       ctx.strokeStyle = 'rgba(255,255,255,0.25)';
       ctx.lineWidth = 2;
       for (let i = 0; i < 6; i += 1) {
@@ -411,7 +411,7 @@ export function createRenderer(canvas, track) {
     if (blink) ctx.fillText('PRESS ENTER TO RACE', VIEW.width / 2, 560);
     ctx.fillStyle = 'rgba(255,255,255,0.7)';
     ctx.font = `17px ${FONT}`;
-    ctx.fillText('Arrows / WASD to drive  ·  P pause  ·  R restart', VIEW.width / 2, 610);
+    ctx.fillText('Arrow keys / WASD to drive  ·  P pause  ·  R restart', VIEW.width / 2, 610);
     if (bestMs > 0) {
       ctx.fillText(`Best race so far: ${race.formatTime(bestMs)}`, VIEW.width / 2, 644);
     }

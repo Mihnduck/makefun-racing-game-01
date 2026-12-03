@@ -123,7 +123,7 @@ export function createTrack() {
 
   /** Grid slot `slot` (0..3) just behind the start line, staggered. */
   function gridPose(slot) {
-    const back = 34 + Math.floor(slot / 2) * 44;
+    const back = 6 + Math.floor(slot / 2) * 8;
     const side = slot % 2 === 0 ? -20 : 20;
     const s = samples[(count - back + count) % count];
     return {

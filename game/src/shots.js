@@ -14,12 +14,13 @@
 
 import { STEP } from './config.js';
 import { aiControl } from './car.js';
-import { PHASE_COUNTDOWN, PHASE_FINISHED, PHASE_RACING, SCREEN_COUNTDOWN, SCREEN_FINISHED, SCREEN_RACING } from './render.js';
+import { PHASE_COUNTDOWN, PHASE_FINISHED, PHASE_RACING } from './race.js';
+import { SCREEN_COUNTDOWN, SCREEN_FINISHED, SCREEN_RACING } from './render.js';
 
 const SCENES = {
-  start: { seconds: 4.2, screen: SCREEN_RACING },
-  play: { seconds: 34, screen: SCREEN_RACING },
-  battle: { seconds: 62, screen: SCREEN_RACING },
+  start: { seconds: 2.0, screen: SCREEN_RACING },
+  play: { seconds: 17, screen: SCREEN_RACING },
+  battle: { seconds: 28, screen: SCREEN_RACING },
   end: { seconds: 240, screen: SCREEN_FINISHED },
 };
 

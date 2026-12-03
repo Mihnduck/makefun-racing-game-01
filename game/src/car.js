@@ -112,9 +112,12 @@ export function stepCar(car, control, onRoad, dt) {
 
   car.x += car.vx * dt;
   car.y += car.vy * dt;
-  // Keep the car on the map; the outer fence just stops it.
-  car.x = clamp(car.x, 24, 1256);
-  car.y = clamp(car.y, 24, 776);
+  // The outer fence stops the car dead: hitting it kills the velocity into
+  // the wall instead of letting the car slide along it at full speed.
+  if (car.x <= 24) { car.x = 24; car.vx = Math.max(0, car.vx); }
+  if (car.x >= 1256) { car.x = 1256; car.vx = Math.min(0, car.vx); }
+  if (car.y <= 24) { car.y = 24; car.vy = Math.max(0, car.vy); }
+  if (car.y >= 776) { car.y = 776; car.vy = Math.min(0, car.vy); }
   car.speed = Math.hypot(car.vx, car.vy);
   if (car.boostCooldown > 0) car.boostCooldown -= dt;
   return events;
@@ -130,7 +133,9 @@ export function aiControl(car, target, cornerAhead) {
   while (diff < -Math.PI) diff += 2 * Math.PI;
   const steer = clamp(diff * 2.2, -1, 1);
   // Brake early for a sharp corner: the cornering stat says how late.
-  const brakeAt = 0.16 + car.driver.cornering * 0.1;
-  const throttle = cornerAhead > brakeAt && car.speed > 210 ? -0.6 : 1;
+  // The hairpin turns ~0.15 rad per sample, so the threshold must sit below
+  // that or nobody ever brakes and the field runs wide into the grass.
+  const brakeAt = 0.09 + car.driver.cornering * 0.05;
+  const throttle = cornerAhead > brakeAt && car.speed > 140 ? -0.6 : 1;
   return { throttle, steer };
 }

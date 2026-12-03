@@ -37,10 +37,17 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 try {
+  const dossierBytes = buildDossier(out, caps);
   writeFileSync(
     join(out, 'dossier.json'),
-    buildDossier(out, caps),
+    dossierBytes,
   );
+  // Local verification before submit: the dossier must parse back, and the
+  // summary below is what the Master checks against the gate's caps.
+  const parsed = JSON.parse(new TextDecoder().decode(dossierBytes));
+  const gameCount = readdirSync(join(out, 'game'), { recursive: true }).length;
+  const shotCount = readdirSync(join(out, 'screenshots')).filter((n) => !n.startsWith('.')).length;
+  console.log(`Ember Coast Grand Prix: dossier ${parsed.schema ?? 'makefun/dossier/v1'} (${dossierBytes.length} bytes), game/ ${gameCount} entries, screenshots/ ${shotCount} images.`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
